@@ -107,6 +107,7 @@ Firefox generates extension item ids as `<widgetId>-menuitem-<itemId>`, where `w
 | `zen-context-menu-organizer.uc.js` | The userscript injected into `browser.xhtml` |
 | `preferences.json` | Sine settings controls |
 | `chrome.css` | Optional pure-CSS hiding examples (commented out by default) |
+| `assets/preview.svg` | Preview image used by the Sine store card (`theme.json` → `image`) |
 | `README.md` | This file |
 
 ---
