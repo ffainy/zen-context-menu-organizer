@@ -1,0 +1,31 @@
+[
+  {
+    "type": "separator",
+    "label": "Zen Context Menu Organizer"
+  },
+  {
+    "type": "checkbox",
+    "property": "mods.zen-context-menu-organizer.groupExtensions",
+    "label": "Group extension items into an Extensions submenu at the bottom（把扩展项收进底部的 Extensions 二级菜单）",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "mods.zen-context-menu-organizer.hideExtensions",
+    "label": "Hide all extension items instead（直接隐藏所有扩展项，不显示 Extensions 菜单）",
+    "defaultValue": false
+  },
+  {
+    "type": "string",
+    "property": "mods.zen-context-menu-organizer.rules",
+    "label": "Extra items to hide: element id, label:Text, label:Prefix*, ext:ExtensionID（额外隐藏的菜单项）",
+    "defaultValue": "",
+    "placeholder": "context-sendimage, label:Raindrop.io, ext:firefox@tampermonkey.net"
+  },
+  {
+    "type": "checkbox",
+    "property": "mods.zen-context-menu-organizer.hideDisabled",
+    "label": "Also hide grayed-out items in context menus（顺便隐藏当前不可用的灰色项）",
+    "defaultValue": false
+  }
+]

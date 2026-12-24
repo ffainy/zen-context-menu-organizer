@@ -1,0 +1,27 @@
+/*
+ * Zen Context Menu Organizer — CSS-only 备用写法（默认全部注释掉，不产生任何效果）
+ *
+ * 纯 CSS 适合隐藏「id 固定」或「label 固定」的菜单项；
+ * 缺点：
+ *   1. 被隐藏项两边的分隔线会留下来，出现连续两条分隔线或菜单顶部的分隔线；
+ *   2. 扩展用数字 id 注册的菜单项，元素 id 每次重启都会变，只能按 label 匹配；
+ *   3. 动态文案（如 "翻译图片 (2)"）会随数量变化。
+ * 所以推荐用脚本版（context-menu-tuner.uc.js），它隐藏完会调用 Firefox 自带的
+ * showHideSeparators() 把多余分隔线一起收掉。
+ *
+ * 示例（去掉外层注释即可生效）：
+ *
+#contentAreaContextMenu #context-sendimage,
+#contentAreaContextMenu #context-setDesktopBackground,
+#contentAreaContextMenu #context-print-selection,
+#contentAreaContextMenu #context-inspect-a11y {
+  display: none !important;
+}
+
+#contentAreaContextMenu :is(menu, menuitem)[label="Raindrop.io"] {
+  display: none !important;
+}
+ *
+ * 小技巧：隐藏当前不可用（灰掉）的项：
+ *#contentAreaContextMenu menuitem[disabled="true"] { display: none !important; }
+ */

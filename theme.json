@@ -1,0 +1,25 @@
+{
+  "id": "zen-context-menu-organizer",
+  "name": "Zen Context Menu Organizer",
+  "description": "Move browser-extension items into an Extensions submenu at the bottom of right-click menus, and hide extra menu items by id, label or extension.",
+  "author": "farfaraway",
+  "version": "1.0",
+  "createdAt": "2026-12-24",
+  "updatedAt": "2026-12-24T09:20:00Z",
+  "homepage": "https://github.com/ffainy/zen-context-menu-organizer",
+  "readme": "README.md",
+  "fork": ["zen"],
+  "tags": ["context menu", "extensions", "submenu", "customization"],
+  "supportsUnload": true,
+  "preferences": "preferences.json",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "scripts": {
+    "zen-context-menu-organizer.uc.js": {
+      "name": "Zen Context Menu Organizer",
+      "description": "Groups extension items into an Extensions submenu and applies custom hide rules on popupshowing.",
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  }
+}
