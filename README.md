@@ -2,7 +2,7 @@
 
 **English** | [简体中文](https://github.com/ffainy/zen-context-menu-organizer/blob/main/README.zh-CN.md)
 
-![Zen Context Menu Organizer preview](assets/preview.svg)
+![Zen Context Menu Organizer preview: before, a crowded right-click menu; after, extension items tucked into an Extensions submenu](assets/preview.png)
 
 A small [Sine](https://github.com/CosmoCreeper/Sine) mod for [Zen Browser](https://zen-browser.app/) that cleans up right-click menus:
 
@@ -112,6 +112,6 @@ Firefox generates extension item ids as `<widgetId>-menuitem-<itemId>`, where `w
 | `zen-context-menu-organizer.uc.js` | The userscript injected into `browser.xhtml` |
 | `preferences.json` | Sine settings controls |
 | `chrome.css` | Optional pure-CSS hiding examples (commented out by default) |
-| `assets/preview.svg` | Preview image used at the top of this README and by the Sine store card |
+| `assets/preview.png` | Preview image (real Zen screenshots, before/after) used at the top of this README and by the Sine store card |
 | `README.md` | English README (this file) |
 | `README.zh-CN.md` | Chinese README |

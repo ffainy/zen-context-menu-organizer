@@ -2,7 +2,7 @@
 
 [English](https://github.com/ffainy/zen-context-menu-organizer/blob/main/README.md) | **简体中文**
 
-![Zen Context Menu Organizer 预览图](assets/preview.svg)
+![Zen Context Menu Organizer 预览图：改之前扩展项堆满右键菜单，改之后全部收进 Extensions 二级菜单](assets/preview.png)
 
 一个给 [Zen Browser](https://zen-browser.app/)（配合 [Sine](https://github.com/CosmoCreeper/Sine) mod 管理器）用的小 mod，用来整理右键菜单：
 
@@ -112,6 +112,6 @@ Firefox 给扩展菜单项生成的 id 规则是 `<widgetId>-menuitem-<itemId>`�
 | `zen-context-menu-organizer.uc.js` | 注入到 `browser.xhtml` 的用户脚本 |
 | `preferences.json` | Sine 设置页控件 |
 | `chrome.css` | 可选的纯 CSS 隐藏示例（默认全部注释掉） |
-| `assets/preview.svg` | 本 README 顶部和 Sine 商店卡片用的预览图 |
+| `assets/preview.png` | 本 README 顶部和 Sine 商店卡片用的预览图（真实 Zen 截图 Before / After） |
 | `README.md` | 英文 README |
 | `README.zh-CN.md` | 中文 README（本文件） |
