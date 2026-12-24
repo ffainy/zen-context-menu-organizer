@@ -1,5 +1,9 @@
 # Zen Context Menu Organizer
 
+**English** | [简体中文](https://github.com/ffainy/zen-context-menu-organizer/blob/main/README.zh-CN.md)
+
+![Zen Context Menu Organizer preview](assets/preview.svg)
+
 A small [Sine](https://github.com/CosmoCreeper/Sine) mod for [Zen Browser](https://zen-browser.app/) that cleans up right-click menus:
 
 - **Groups every browser-extension item into one `Extensions` submenu at the very bottom of the menu** (enabled by default). Hover `Extensions` to see the items the extensions added — Tampermonkey, 1Password, Video Download Helper, Raindrop.io, Beyond Translate, download managers, and so on.
@@ -38,7 +42,7 @@ Then right-click a page: the extension items (e.g. `Tampermonkey`, `1Password`, 
   "description": "Move browser-extension items into an Extensions submenu at the bottom of right-click menus.",
   "author": "farfaraway",
   "version": "1.0",
-  "updatedAt": "2026-12-24T09:20:00Z",
+  "updatedAt": "2026-12-24T09:32:46Z",
   "homepage": "https://github.com/ffainy/zen-context-menu-organizer",
   "supportsUnload": true,
   "preferences": "preferences.json",
@@ -76,7 +80,7 @@ Open **Settings → Sine Mods → Zen Context Menu Organizer**:
 | `label:Prefix*` | Visible label starting with `Prefix`, case-insensitive | `label:翻译图片*` |
 | `ext:ExtensionID` | Every item added by that browser extension | `ext:firefox@tampermonkey.net` |
 
-Multiple rules are separated by `,`, `;`, or newlines. Examples:
+Multiple rules are separated by `,`, `;`, or newlines. Example:
 
 ```text
 # hide two native Firefox image-menu items and the whole Tampermonkey submenu
@@ -89,6 +93,7 @@ Firefox generates extension item ids as `<widgetId>-menuitem-<itemId>`, where `w
 
 - Right-click menus are XUL `menupopup` elements (`#contentAreaContextMenu`, `#tabContextMenu`, `#toolbar-context-menu`, `#placesContext`, …). Firefox builds extension items at `popupshowing` time via `ext-menus.js`, tagging every element with the `webextension-menuitem` class.
 - The script listens on `document` in the bubble phase for `popupshowing`, so it runs after Firefox/Zen and the extension menus have been built. It hides anything matching the rules, then moves the remaining top-level `.webextension-menuitem` elements into a lazily created `menu#zen-context-menu-organizer-extensions-menu` whose `menupopup` is `#zen-context-menu-organizer-extensions-popup`, re-appending `[separator, menu]` to the end of the popup.
+- The `Extensions` popup itself (its id contains `context`) is explicitly excluded from `isContextMenu()`, as are extension submenus inside it, so hovering `Extensions` never creates another nested `Extensions` menu.
 - Redundant separators are removed by Firefox's own `popup.showHideSeparators()` (installed by `nsContextMenu.initItems()`), which also tidies separators inside submenus.
 - Some extensions (for example Beyond Translate) rebuild their menu items after the menu is already open using `menus.onShown` + `menus.refresh()`. A `MutationObserver` on each open context menu re-groups or re-hides newly inserted/shown items; it is disconnected on `popuphidden` (capture phase).
 - Nothing is permanently removed from the DOM: items are only hidden or moved while a menu is open, and Firefox cleans extension items up when it closes. Disabling or removing the mod reverts everything on the next restart/reload; the script registers Sine's unload callback to disconnect listeners and remove the injected menu nodes.
@@ -107,24 +112,6 @@ Firefox generates extension item ids as `<widgetId>-menuitem-<itemId>`, where `w
 | `zen-context-menu-organizer.uc.js` | The userscript injected into `browser.xhtml` |
 | `preferences.json` | Sine settings controls |
 | `chrome.css` | Optional pure-CSS hiding examples (commented out by default) |
-| `assets/preview.svg` | Preview image used by the Sine store card (`theme.json` → `image`) |
-| `README.md` | This file |
-
----
-
-## 中文说明
-
-**Zen Context Menu Organizer** 是一个给 Zen Browser（配合 Sine mod 管理器）用的小 mod：把右键菜单里所有**浏览器扩展添加的选项**收进菜单最底部的一条分隔线 +「Extensions」二级菜单里，鼠标悬停才展开；也可以按规则隐藏任意菜单项。
-
-**安装**：设置 → Sine Mods → 打开「Enable installing JS from unofficial sources」→ 在自定义仓库输入框填 `ffainy/zen-context-menu-organizer` → Install → 重启 Zen。
-
-**设置项**（设置 → Sine Mods → Zen Context Menu Organizer）：
-
-- 收进底部的 `Extensions` 二级菜单（默认开）
-- 直接隐藏所有扩展项（默认关）
-- 额外隐藏规则：`元素id`、`label:文字`、`label:开头*`、`ext:扩展ID`，逗号 / 分号 / 换行分隔
-- 顺便隐藏当前不可用的灰色项（默认关）
-
-**原理**：在 `popupshowing` 冒泡阶段处理右键菜单（排在 Firefox/扩展构建完菜单之后），把 `.webextension-menuitem` 搬进 `Extensions` 子菜单；用 `MutationObserver` 处理 Beyond Translate 这类弹出后还会 `menus.refresh()` 重建菜单项的扩展；多余分隔线交给 Firefox 自带的 `showHideSeparators()` 收掉。与 Calmer Zen 兼容。
-
-**版本**：1.0（2026-12-24），测试环境 Zen 1.27b / Sine 2.3.4.1c。
+| `assets/preview.svg` | Preview image used at the top of this README and by the Sine store card |
+| `README.md` | English README (this file) |
+| `README.zh-CN.md` | Chinese README |
